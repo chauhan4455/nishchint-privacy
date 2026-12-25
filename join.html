@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Join a family on Nishchint</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f8f8; --card:#fff; --ink:#12201f; --muted:#5a6b69; --teal:#0f766e; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1514; --card:#182221; --ink:#e8f0ef; --muted:#9db0ad; --teal:#5eead4; --on:#06302c; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui, sans-serif; }
+  main { background:var(--card); border-radius:24px; padding:32px 24px; margin:16px; max-width:400px; text-align:center; }
+  h1 { font-size:24px; line-height:1.25; margin:0 0 8px; }
+  p { margin:0 0 20px; color:var(--muted); }
+  a.go { display:block; padding:14px; margin-bottom:12px; border-radius:14px; font-weight:600; text-decoration:none; background:var(--teal); color:var(--on); }
+  a.play { color:var(--teal); font-weight:600; }
+  code { display:block; font:600 22px ui-monospace, monospace; color:var(--ink); margin:4px 0 20px; user-select:all; }
+</style>
+</head>
+<body>
+<main>
+  <!-- The code comes after "#" in the address, so it never reaches the web server. -->
+  <div id="ok" hidden>
+    <h1>You're invited to a family on Nishchint</h1>
+    <p>निश्चिंत पर आपको परिवार का न्योता मिला है</p>
+    <a class="go" id="open">Open in Nishchint · ऐप में खोलें</a>
+    <p>No app yet? <a class="play" href="https://play.google.com/store/apps/details?id=com.nishchint.app">Install it</a>, then come back and tap the button.<br>ऐप नहीं है? पहले इंस्टॉल करें, फिर यहाँ लौटकर बटन दबाएँ।</p>
+    <p style="margin:0">Your code · आपका कोड</p>
+    <code id="code"></code>
+  </div>
+  <div id="bad">
+    <h1>This invite link isn't complete</h1>
+    <p style="margin:0">Open it again from the message, or ask for a new one.<br>मैसेज से लिंक फिर खोलें, या नया न्योता माँगें।</p>
+  </div>
+</main>
+<script>
+  var code = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[\s-]/g, '');
+  if (/^[2-9A-HJ-NP-Z]{12}$/.test(code)) {
+    document.getElementById('code').textContent = code.match(/.{4}/g).join('-');
+    document.getElementById('open').href = 'nishchint://join?invite=' + code;
+    document.getElementById('ok').hidden = false;
+    document.getElementById('bad').hidden = true;
+  }
+</script>
+</body>
+</html>

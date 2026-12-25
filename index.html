@@ -14,9 +14,9 @@
 </head>
 <body>
 <h1>Privacy Policy</h1>
-<p class="muted">Nishchint · Last updated 19 December 2026</p>
+<p class="muted">Nishchint · Last updated 25 December 2026</p>
 
-<p>Nishchint helps you remember bills, renewals, document expiry dates, warranties, health appointments and important dates. This policy explains what information the app uses, where it goes, and the choices you have. In short: your reminders, spending and documents stay on your phone. We only receive what you choose to send to an AI feature, and, if you buy Nishchint Pro, a record that your subscription is active.</p>
+<p>Nishchint helps you remember bills, renewals, document expiry dates, warranties, health appointments and important dates. This policy explains what information the app uses, where it goes, and the choices you have. In short: your reminders, spending and documents stay on your phone. We only receive what you choose to send to an AI feature, what you choose to share if you use family sharing, and, if you buy Nishchint Pro, a record that your subscription is active.</p>
 
 <h2>1. Information that stays on your phone</h2>
 <ul>
@@ -27,7 +27,7 @@
 <p><strong>Bill and payment photos.</strong> When you add an expense from a photo of a bill or a UPI screenshot, the text is read by your phone's own text recognition (Google ML Kit, running on the device). The photo and its text are not sent to us or to the AI.</p>
 <p><strong>Home screen widget.</strong> If you add the Nishchint widget, it shows your upcoming reminders on your home screen, where anyone holding your phone can see them. If you turn on App lock, the widget shows only counts, not reminder names.</p>
 <p><strong>App lock.</strong> App lock uses your phone's own fingerprint, face or screen lock. The app never sees or stores your fingerprint, face data or PIN.</p>
-<p>This information is stored only on your device. We do not upload it, back it up or have access to it, and the app turns off Android's automatic cloud backup for it. Uninstalling the app deletes it.</p>
+<p>This information is stored only on your device, except for what you send to an AI feature (section 2) or share with your family (section 4). We do not otherwise upload it, back it up or have access to it, and the app turns off Android's automatic cloud backup for it. Uninstalling the app deletes it.</p>
 <p><strong>Backups you make.</strong> You can choose to make a backup file in the app. It is created on your phone and encrypted with a password you choose (AES-256), so it cannot be read without that password, including by us. You decide where it goes, such as your Google Drive, email or phone storage; that service's own privacy policy then applies to the file. We never receive your backups or passwords, and we cannot recover a forgotten password.</p>
 
 <h2>2. AI features (optional)</h2>
@@ -35,7 +35,7 @@
 <p>When you add expenses by typing a quick note, simple notes like “450 groceries” are read on your phone. Only if the app can't understand a note on its own is that note's text sent the same way, so the AI can read the amounts and categories. Your other expenses, budgets and totals are never sent.</p>
 <p>If you tap “Check” on the “Anything I'm missing?” card, the titles, categories, due dates and repeat settings of your current reminders are sent the same way, so the AI can suggest reminders you may have forgotten. Amounts, notes and documents are not sent. This only happens when you tap the button.</p>
 <p><strong>Fill in from a photo (vault documents).</strong> When you tap “Fill in from a photo” while adding a document, the text in the photo is first read on your phone. Before anything is sent, the app hides numbers that identify you, such as Aadhaar, PAN, passport, driving licence, vehicle registration, policy, account and phone numbers, and e-mail addresses. Only the remaining text is sent the same way, so the AI can suggest the document's name, type, expiry date and a short note. The photo itself is never sent; it stays in the vault on your phone. You check the details before saving.</p>
-<p><strong>Ask Nishchint.</strong> When you ask Nishchint a question, your question is sent the same way together with a short list of your reminders (title, category, due date, repeat, amount, and whether it is done) and your expenses from the last 13 months (date, amount, category and note), so the AI can answer from your own data. Vault documents, document photos, reminder notes and files are never sent. This only happens when you send a question, and the answer is shown only to you.</p>
+<p><strong>Ask Nishchint.</strong> When you ask Nishchint a question, your question is sent the same way together with a short list of your reminders (title, category, due date, repeat, amount, and whether it is done, including reminders family members sent you) and your expenses from the last 13 months (date, amount, category and note), so the AI can answer from your own data. Vault documents, document photos, reminder notes and files are never sent. This only happens when you send a question, and the answer is shown only to you.</p>
 <ul>
   <li>We do not store the text, files, questions, answers or reminder and spending details you send. They are used only to create the suggestions and are then discarded by our server.</li>
   <li>Anthropic processes this data on our behalf under its commercial terms, which do not permit using it to train its models. Anthropic normally deletes this data within 30 days, but may keep it longer if it is flagged for misuse or if the law requires it. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
@@ -47,13 +47,24 @@
 <p>Nishchint Pro is a subscription sold through <strong>Google Play</strong>. Google handles the payment; we never see your card, UPI or bank details. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <ul>
   <li>When you buy or restore Pro, the app sends Google Play's purchase token to our server, which asks Google whether the subscription is active.</li>
-  <li>If it is, we store your anonymous account ID, the product, the date Pro ends, and a scrambled (hashed) form of the purchase token, so we can give you the Pro AI limits and move Pro to a new install. We do not store your name, e-mail address or payment details.</li>
+  <li>If it is, we store your account ID, the product, the date Pro ends, and a scrambled (hashed) form of the purchase token, so we can give you the Pro AI limits and move Pro to a new install. We do not store your payment details, and the record itself holds no name or e-mail address.</li>
   <li>Cancel any time in Google Play under Payments &amp; subscriptions. After the subscription ends, the record is deleted the next time the app contacts our server, or sooner if you email us.</li>
 </ul>
 
-<h2>4. Permissions the app asks for</h2>
+<h2>4. Family sharing (optional)</h2>
+<p>Family sharing lets you make a family group, send reminders to a person in it and show expenses to the group. You don't need it, or any sign-in, to use the rest of the app. It is for people aged 18 and over.</p>
 <ul>
-  <li><strong>Notifications</strong> – to remind you before things are due.</li>
+  <li><strong>Sign-in.</strong> You sign in with Google. Google gives us your name, email address, profile photo link and Google account ID, and our backend provider, Supabase, stores them with your account. We use them only to sign you in and to answer you if you contact us. Your family does not see them. If you used an AI feature before, your anonymous account becomes this account.</li>
+  <li><strong>Your family group.</strong> We store the family's name, who is in it, the name each person chose to show, and when they joined. Everyone in the group sees these names. An invite works for one person, for 7 days; we keep only a scrambled (hashed) form of its code.</li>
+  <li><strong>Reminders you send to someone.</strong> We store the title, category, due date, repeat, amount, notes, when to remind, and whether and by whom it was marked done. Only you and the person you chose can see it in the app. Photos and files are never sent.</li>
+  <li><strong>Expenses you share.</strong> We store the amount, category, note and date. Everyone in the family group can see them. Your other expenses, budgets, cash and documents are not shared.</li>
+  <li><strong>Alerts.</strong> To tell you about a new reminder, one marked done or a shared expense, we store an address for your phone (a notification token) and your app language, and send the alert through Google's Firebase Cloud Messaging. The alert holds the name of the person who made the change and the reminder's title or the expense's note, without amounts. Google handles it and an installation ID for the app under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+</ul>
+<p>This information travels over an encrypted connection and is stored on our server so that both phones can stay the same. It is not end-to-end encrypted, so please don't put passwords, PINs or full card numbers in things you share.</p>
+
+<h2>5. Permissions the app asks for</h2>
+<ul>
+  <li><strong>Notifications</strong> – to remind you before things are due, and for family alerts.</li>
   <li><strong>Camera and photos</strong> – only when you choose to take or pick a photo of a document.</li>
   <li><strong>Microphone</strong> – only while you tap <em>Speak</em> to add a reminder by voice. Your speech is turned into text by your phone's speech service (on most Android phones, Google's speech recognition, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>). The app never records or keeps audio; it receives only the text, which you can check and edit before anything is sent to the AI.</li>
   <li><strong>Fingerprint or face unlock</strong> – only if you turn on App lock or Vault lock, using your phone's own screen lock.</li>
@@ -62,36 +73,39 @@
 </ul>
 <p>The app does not read your SMS, contacts or location.</p>
 
-<h2>5. What we don't do</h2>
+<h2>6. What we don't do</h2>
 <ul>
   <li>We don't show ads.</li>
   <li>We don't sell or rent your information.</li>
   <li>We don't use tracking or advertising IDs.</li>
 </ul>
 
-<h2>6. Sharing</h2>
-<p>We share information only with the service providers named above (Supabase for the anonymous account, usage count and Pro record; Anthropic for AI processing; Google Play for Pro payments), and only to provide the feature. We may also disclose information if required by law.</p>
+<h2>7. Sharing</h2>
+<p>We share information only with the service providers named above (Supabase for accounts, usage counts, the Pro record and what you share with your family; Anthropic for AI processing; Google for sign-in, alerts and Pro payments), and only to provide the feature. What you choose to share with your family is shown to them as described in section 4. We may also disclose information if required by law.</p>
 
-<h2>7. Keeping and deleting data</h2>
+<h2>8. Keeping and deleting data</h2>
 <ul>
   <li>Reminders and documents: delete them in the app at any time, or uninstall the app to remove everything.</li>
   <li>Anonymous AI account and usage counts: email us (below) and we will delete them. Usage counts are kept for the current month to apply the limits, then cleared.</li>
   <li>Pro record: kept while your subscription is active and deleted after it ends (the next time the app contacts our server), or sooner if you email us. Google keeps its own purchase records under its policy.</li>
+  <li><strong>Family sharing account:</strong> in the app, open <em>Family sharing → ⋮ → Delete account</em>. This deletes your sign-in, name, email address, family membership, everything you shared, reminders shared with you, your phone's notification token, AI counts and Pro record from our server straight away. If you made the family, the whole group is deleted. If you no longer have the app, see <a href="delete-account.html">how to delete your account</a>.</li>
+  <li>Shared reminders are kept until either person deletes them, stops sharing or leaves the family. Shared expenses are kept for about 13 months. Alerts waiting to be sent are dropped after a day.</li>
+  <li>Copies in our provider's backups and security logs may remain for a short time before they are overwritten.</li>
 </ul>
 
-<h2>8. Security</h2>
+<h2>9. Security</h2>
 <p>Data sent to our server travels over HTTPS. The AI provider's key is kept on our server and is never stored in the app.</p>
 
-<h2>9. Children</h2>
+<h2>10. Children</h2>
 <p>Nishchint is not directed at children under 18, and we do not knowingly collect their information.</p>
 
-<h2>10. Your rights</h2>
+<h2>11. Your rights</h2>
 <p>Under India's Digital Personal Data Protection Act, 2023 and similar laws, you can ask to access, correct or erase personal data we hold about you, and raise a grievance. Contact us using the details below and we will respond within a reasonable time.</p>
 
-<h2>11. Changes</h2>
+<h2>12. Changes</h2>
 <p>If this policy changes, we will update this page and the date at the top. Significant changes will also be shown in the app.</p>
 
-<h2>12. Contact</h2>
+<h2>13. Contact</h2>
 <p>Grievance officer / contact: <strong>Yograj Chauhan</strong><br>
 Email: <strong><a href="mailto:chauhan4455@gmail.com">chauhan4455@gmail.com</a></strong></p>
 </body>
