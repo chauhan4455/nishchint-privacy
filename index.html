@@ -4,37 +4,340 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nishchint – Bills &amp; Reminders</title>
-<meta name="description" content="Bills, renewals, documents and spending in one calm place. Kept on your phone.">
+<meta name="description" content="Bills, renewals, documents and spending in one calm place. Say it in English or Hindi. Kept on your phone, no ads.">
+<meta name="theme-color" content="#0F766E">
+<link rel="canonical" href="https://nishchintapp.in/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nishchint">
+<meta property="og:title" content="Nishchint – Bills, renewals and documents, remembered for you">
+<meta property="og:description" content="Reminders before every due date, spending at a glance, documents kept safe. Say it in English or Hindi. Kept on your phone, no ads.">
+<meta property="og:url" content="https://nishchintapp.in/">
+<meta property="og:image" content="https://nishchintapp.in/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- No analytics, no cookies, nothing loaded from other sites. -->
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1f2933; max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { color: #0F766E; margin-bottom: 4px; font-size: 2rem; }
-  .muted { color: #66737F; }
-  ul { padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  .button { display: inline-block; margin: 20px 0 8px; padding: 12px 20px; background: #0F766E; color: #fff; border-radius: 12px; text-decoration: none; font-weight: 600; }
-  footer { margin-top: 48px; border-top: 1px solid #e4e7eb; padding-top: 16px; font-size: 0.95rem; }
-  footer a { margin-right: 16px; color: #0F766E; }
+  @font-face { font-family: Jakarta; src: url(/assets/fonts/PlusJakartaSans-400.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Jakarta; src: url(/assets/fonts/PlusJakartaSans-600.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Jakarta; src: url(/assets/fonts/PlusJakartaSans-800.ttf) format("truetype"); font-weight: 800; font-display: swap; }
+
+  :root {
+    --brand: #0F766E; --brand-dark: #115E59; --accent: #FBBF24;
+    --bg: #F5F7F8; --card: #FFFFFF; --border: #E5E9EC;
+    --text: #111827; --muted: #5B6773; --soft: #E6F4F1;
+    --radius: 20px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B0F13; --card: #151B21; --border: #242D36; --text: #E8EDF1; --muted: #9AA7B2; --soft: #12302C; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Jakarta, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  @media (prefers-color-scheme: dark) { a { color: #5EEAD4; } }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* One language at a time. */
+  html[lang="en"] body [lang="hi"], html[lang="hi"] body [lang="en"] { display: none !important; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .langs { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+  .langs button { font: inherit; font-size: 0.9rem; font-weight: 600; border: 0; background: none; color: var(--muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+
+  .hero { background: linear-gradient(135deg, #14B8A6 0%, var(--brand) 45%, var(--brand-dark) 100%); color: #fff; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding-top: 64px; padding-bottom: 0; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p.lead { font-size: 1.2rem; margin: 0 0 24px; opacity: 0.95; max-width: 34em; }
+  .hero .meaning { display: inline-block; font-size: 0.95rem; background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .soon { display: inline-flex; flex-direction: column; gap: 2px; background: var(--accent); color: #3B2A00; padding: 12px 20px; border-radius: 16px; font-weight: 800; margin-bottom: 8px; }
+  .soon small { font-weight: 600; font-size: 0.9rem; }
+  .soon a { color: #3B2A00; }
+  .hero ul.ticks { list-style: none; padding: 0; margin: 20px 0 56px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.98rem; }
+  .hero ul.ticks li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+  .phones { position: relative; height: 520px; }
+  .phone { position: absolute; width: 250px; border-radius: 32px; border: 8px solid #0B1F1D; box-shadow: 0 30px 60px rgba(0,0,0,0.35); overflow: hidden; background: #0B1F1D; }
+  .phone img { width: 100%; }
+  .phone.a { left: 0; top: 40px; transform: rotate(-5deg); }
+  .phone.b { right: 0; top: 0; z-index: 2; }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 1.08rem; margin: 0 0 36px; max-width: 40em; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .say { font-weight: 600; color: var(--text); background: var(--soft); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .shots figure { margin: 0; }
+  .shots img { border-radius: 22px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(15,118,110,0.12); }
+  .shots figcaption { text-align: center; color: var(--muted); font-size: 0.95rem; margin-top: 10px; }
+
+  .privacy { background: var(--brand-dark); color: #fff; }
+  .privacy .sub { color: rgba(255,255,255,0.85); }
+  .privacy .grid .card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
+  .privacy .card p { color: rgba(255,255,255,0.82); }
+  .privacy .card .ic { background: rgba(255,255,255,0.12); }
+  .privacy a { color: var(--accent); }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .plan h3 { margin: 0 0 4px; font-size: 1.3rem; }
+  .plan .tag { color: var(--muted); margin: 0 0 14px; }
+  .plan ul { margin: 0; padding-left: 1.2em; }
+  .plan li { margin: 6px 0; }
+  .plan.pro { border: 2px solid var(--brand); }
+
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 4px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 14px 0; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--brand); font-weight: 800; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 16px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; }
+    .phones { height: 420px; max-width: 380px; margin: 0 auto; width: 100%; }
+    .phone { width: 200px; }
+    .hero ul.ticks { margin-bottom: 8px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .shots { grid-template-columns: 1fr 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .phones { height: 380px; }
+    .phone { width: 165px; border-width: 6px; border-radius: 26px; }
+    .phone.a { left: 14px; top: 34px; }
+  }
 </style>
 </head>
 <body>
-<h1>Nishchint</h1>
-<p class="muted">Bills &amp; Reminders · निश्चिंत</p>
-<p>Bills, renewals, documents and spending in one calm place, so nothing slips through.</p>
-<ul>
-  <li>Reminders before every due date, and spending at a glance</li>
-  <li>Documents kept safe, with a reminder before they run out</li>
-  <li>Look after your parents' bills and medicines</li>
-  <li>Kept on your phone. No ads.</li>
-</ul>
-<!-- Once the app is public on Google Play, put back:
-<a class="button" href="https://play.google.com/store/apps/details?id=com.nishchint.app">Get it on Google Play</a>
--->
-<p><strong>Coming soon to Google Play.</strong> To try it now, email <a href="mailto:support@nishchintapp.in?subject=I%27d%20like%20to%20try%20Nishchint">support@nishchintapp.in</a>.</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="32" height="32"><span lang="en">Nishchint</span><span lang="hi">निश्चिंत</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="meaning"><span lang="en">Nishchint means worry-free</span><span lang="hi">निश्चिंत यानी बेफ़िक्र</span></span>
+      <h1><span lang="en">Bills, renewals and documents, remembered for you.</span><span lang="hi">बिल, रिन्यूअल और दस्तावेज़, आपके लिए याद रखे।</span></h1>
+      <p class="lead"><span lang="en">Reminders before every due date, your spending at a glance, and your documents kept safe. Say it in English or Hindi.</span><span lang="hi">हर तारीख़ से पहले रिमाइंडर, एक नज़र में आपका ख़र्च, और आपके दस्तावेज़ सुरक्षित। अंग्रेज़ी या हिंदी में बोलें।</span></p>
+      <!-- Once the app is public on Google Play, replace this block with:
+      <a class="soon" href="https://play.google.com/store/apps/details?id=com.nishchint.app"><span lang="en">Get it on Google Play</span><span lang="hi">Google Play से पाएँ</span></a>
+      -->
+      <div class="soon">
+        <span lang="en">Coming soon to Google Play</span><span lang="hi">जल्द ही Google Play पर</span>
+        <small><span lang="en">To try it now, email</span><span lang="hi">अभी आज़माने के लिए ईमेल करें</span> <a href="mailto:support@nishchintapp.in?subject=I%27d%20like%20to%20try%20Nishchint">support@nishchintapp.in</a></small>
+      </div>
+      <ul class="ticks">
+        <li><span lang="en">Free to use</span><span lang="hi">मुफ़्त</span></li>
+        <li><span lang="en">No ads</span><span lang="hi">कोई विज्ञापन नहीं</span></li>
+        <li><span lang="en">No sign-up</span><span lang="hi">साइन-अप नहीं</span></li>
+        <li><span lang="en">Kept on your phone</span><span lang="hi">आपके फ़ोन पर ही</span></li>
+      </ul>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone a"><img src="/assets/3-money.webp" alt="" width="540" height="960"></div>
+      <div class="phone b"><img src="/assets/1-reminders.webp" alt="" width="540" height="960"></div>
+    </div>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <h2><span lang="en">Everything that's easy to forget, in one calm place</span><span lang="hi">जो भूलना आसान है, सब एक शांत जगह पर</span></h2>
+    <p class="sub"><span lang="en">Add things in seconds, and Nishchint reminds you before they're due.</span><span lang="hi">सेकंडों में जोड़ें, और निश्चिंत तारीख़ से पहले याद दिलाएगा।</span></p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic">🔔</div>
+        <h3><span lang="en">Never miss a due date</span><span lang="hi">कोई तारीख़ न छूटे</span></h3>
+        <p><span lang="en">Bills, EMIs, credit cards, rent, insurance, passport, licence and PUC. Reminders days before, and "Mark paid" right from the notification.</span><span lang="hi">बिल, EMI, क्रेडिट कार्ड, किराया, बीमा, पासपोर्ट, लाइसेंस और PUC। कुछ दिन पहले रिमाइंडर, और नोटिफ़िकेशन से ही "भुगतान हुआ"।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">🗣️</div>
+        <h3><span lang="en">Say it your way</span><span lang="hi">अपने तरीक़े से बोलें</span></h3>
+        <p><span lang="en">Type or speak in English, Hindi or Hinglish, like</span><span lang="hi">अंग्रेज़ी, हिंदी या हिंग्लिश में लिखें या बोलें, जैसे</span> <span class="say">petrol dala 500</span><span lang="en">, or scan a bill.</span><span lang="hi">, या बिल स्कैन करें।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">💰</div>
+        <h3><span lang="en">Spending and budgets</span><span lang="hi">ख़र्च और बजट</span></h3>
+        <p><span lang="en">See where your money goes, set monthly budgets, add your income, and see what's left. Simple PDF and Excel reports.</span><span lang="hi">देखें पैसा कहाँ जाता है, महीने का बजट रखें, आमदनी जोड़ें और देखें कितना बचा। आसान PDF और Excel रिपोर्ट।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">📄</div>
+        <h3><span lang="en">Documents kept safe</span><span lang="hi">दस्तावेज़ सुरक्षित</span></h3>
+        <p><span lang="en">Photos and PDFs of policies, RC and ID, encrypted on your phone and locked with your fingerprint, with a reminder before they run out.</span><span lang="hi">पॉलिसी, RC और ID की फ़ोटो और PDF, आपके फ़ोन पर एन्क्रिप्टेड और फ़िंगरप्रिंट से लॉक, और मियाद ख़त्म होने से पहले रिमाइंडर।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">👨‍👩‍👧</div>
+        <h3><span lang="en">Look after your family</span><span lang="hi">परिवार का ख़याल</span></h3>
+        <p><span lang="en">Keep track of your parents' bills and medicines, share reminders and household spending, and get an alert if a medicine is missed.</span><span lang="hi">माता-पिता के बिल और दवाइयों का ध्यान रखें, रिमाइंडर और घर का ख़र्च साझा करें, और दवा छूटने पर सूचना पाएँ।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">🏠</div>
+        <h3><span lang="en">The household, sorted</span><span lang="hi">घर का हिसाब</span></h3>
+        <p><span lang="en">The maid, milk and newspaper register, money to collect and to return, shared lists, and festival days.</span><span lang="hi">कामवाली, दूध और अख़बार का रजिस्टर, लेना-देना, साझा सूचियाँ, और त्योहार।</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="look" style="padding-top:0">
+  <div class="wrap">
+    <h2><span lang="en">Calm, clear, and quick</span><span lang="hi">शांत, साफ़ और तेज़</span></h2>
+    <p class="sub"><span lang="en">Shown with sample data.</span><span lang="hi">नमूने के डेटा के साथ।</span></p>
+    <div class="shots">
+      <figure><img src="/assets/1-reminders.webp" alt="Reminders screen" width="540" height="960" loading="lazy"><figcaption><span lang="en">What's due, at a glance</span><span lang="hi">एक नज़र में क्या देय है</span></figcaption></figure>
+      <figure><img src="/assets/2-reminder-detail.webp" alt="A reminder" width="540" height="960" loading="lazy"><figcaption><span lang="en">Every reminder, your way</span><span lang="hi">हर रिमाइंडर, आपके हिसाब से</span></figcaption></figure>
+      <figure><img src="/assets/3-money.webp" alt="Money screen" width="540" height="960" loading="lazy"><figcaption><span lang="en">Bills and budgets together</span><span lang="hi">बिल और बजट साथ में</span></figcaption></figure>
+      <figure><img src="/assets/4-vault.webp" alt="Documents vault" width="540" height="960" loading="lazy"><figcaption><span lang="en">Documents, locked</span><span lang="hi">दस्तावेज़, लॉक में</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <h2><span lang="en">Your money and documents stay yours</span><span lang="hi">आपका पैसा और दस्तावेज़, सिर्फ़ आपके</span></h2>
+    <p class="sub"><span lang="en">Nishchint is built so that we couldn't look at your life even if we wanted to.</span><span lang="hi">निश्चिंत ऐसे बना है कि हम चाहकर भी आपकी ज़िंदगी में झाँक नहीं सकते।</span></p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic">📱</div>
+        <h3><span lang="en">Kept on your phone</span><span lang="hi">आपके फ़ोन पर ही</span></h3>
+        <p><span lang="en">Reminders, spending and documents are saved encrypted on your phone. No account is needed to use the app.</span><span lang="hi">रिमाइंडर, ख़र्च और दस्तावेज़ आपके फ़ोन पर एन्क्रिप्टेड रहते हैं। ऐप चलाने के लिए अकाउंट ज़रूरी नहीं।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">🚫</div>
+        <h3><span lang="en">No ads, no selling data</span><span lang="hi">न विज्ञापन, न डेटा की बिक्री</span></h3>
+        <p><span lang="en">No ads, ever. Nothing is sold or shared. No SMS, contacts or location permission is asked for.</span><span lang="hi">कभी विज्ञापन नहीं। कुछ बेचा या साझा नहीं होता। SMS, संपर्क या लोकेशन की अनुमति नहीं माँगी जाती।</span></p>
+      </div>
+      <div class="card">
+        <div class="ic">🔍</div>
+        <h3><span lang="en">You can see, and switch off</span><span lang="hi">आप देख सकते हैं, बंद कर सकते हैं</span></h3>
+        <p><span lang="en">The app shows what left your phone and when. AI is optional: turn it off and nothing goes to it.</span><span lang="hi">ऐप दिखाता है कि क्या, कब फ़ोन से बाहर गया। AI आपकी मर्ज़ी है: बंद करें तो कुछ नहीं जाता।</span></p>
+      </div>
+    </div>
+    <p style="margin:24px 0 0"><a href="/privacy"><span lang="en">Read the privacy policy</span><span lang="hi">प्राइवेसी पॉलिसी पढ़ें</span> →</a></p>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2><span lang="en">Free, with Pro when you want more</span><span lang="hi">मुफ़्त, और ज़्यादा के लिए Pro</span></h2>
+    <p class="sub"><span lang="en">Everything you need every day is free.</span><span lang="hi">रोज़ की ज़रूरत की हर चीज़ मुफ़्त है।</span></p>
+    <div class="plans">
+      <div class="card plan">
+        <h3><span lang="en">Free</span><span lang="hi">मुफ़्त</span></h3>
+        <p class="tag"><span lang="en">Always</span><span lang="hi">हमेशा</span></p>
+        <ul>
+          <li><span lang="en">Reminders, bills and due dates</span><span lang="hi">रिमाइंडर, बिल और तारीख़ें</span></li>
+          <li><span lang="en">Spending, budgets and income</span><span lang="hi">ख़र्च, बजट और आमदनी</span></li>
+          <li><span lang="en">Documents vault with fingerprint lock</span><span lang="hi">फ़िंगरप्रिंट लॉक वाला दस्तावेज़ वॉल्ट</span></li>
+          <li><span lang="en">Encrypted backup to your own Google Drive</span><span lang="hi">आपके अपने Google Drive पर एन्क्रिप्टेड बैकअप</span></li>
+          <li><span lang="en">This month's and last month's report</span><span lang="hi">इस और पिछले महीने की रिपोर्ट</span></li>
+          <li><span lang="en">A few AI uses each month</span><span lang="hi">हर महीने कुछ बार AI</span></li>
+        </ul>
+      </div>
+      <div class="card plan pro">
+        <h3>Pro</h3>
+        <p class="tag"><span lang="en">For more AI, family and full reports</span><span lang="hi">ज़्यादा AI, परिवार और पूरी रिपोर्ट के लिए</span></p>
+        <ul>
+          <li><span lang="en">Plenty of AI every day: quick add, bill photos, Ask Nishchint</span><span lang="hi">रोज़ भरपूर AI: जल्दी जोड़ें, बिल की फ़ोटो, निश्चिंत से पूछें</span></li>
+          <li><span lang="en">Scan any document: name and expiry filled in</span><span lang="hi">कोई भी दस्तावेज़ स्कैन करें: नाम और मियाद भर जाती है</span></li>
+          <li><span lang="en">Share with your family, up to 5 people</span><span lang="hi">परिवार के साथ साझा करें, 5 लोग तक</span></li>
+          <li><span lang="en">The full report: budgets kept, charts, suggestions, any month, Excel</span><span lang="hi">पूरी रिपोर्ट: बजट, चार्ट, सुझाव, कोई भी महीना, Excel</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2><span lang="en">Questions</span><span lang="hi">सवाल</span></h2>
+    <div style="margin-top:24px">
+      <details>
+        <summary><span lang="en">Can anyone see my data?</span><span lang="hi">क्या कोई मेरा डेटा देख सकता है?</span></summary>
+        <p><span lang="en">No. It's saved encrypted on your phone. It only leaves when you use AI (what you sent is read and answered, and our server doesn't keep it), share with your family, or back up to your own Google Drive. The app keeps a record of each time.</span><span lang="hi">नहीं। यह आपके फ़ोन पर एन्क्रिप्टेड रहता है। यह बाहर तभी जाता है जब आप AI इस्तेमाल करें (भेजी गई बात पढ़कर जवाब दिया जाता है, हमारा सर्वर उसे नहीं रखता), परिवार से साझा करें, या अपने Google Drive पर बैकअप लें। ऐप हर बार का रिकॉर्ड रखता है।</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">Does it read my SMS or bank messages?</span><span lang="hi">क्या यह मेरे SMS या बैंक मैसेज पढ़ता है?</span></summary>
+        <p><span lang="en">No. Nishchint doesn't ask for SMS, contacts or location. You add things yourself, by typing, speaking, scanning or sharing a bill into the app.</span><span lang="hi">नहीं। निश्चिंत SMS, संपर्क या लोकेशन नहीं माँगता। आप ख़ुद जोड़ते हैं: लिखकर, बोलकर, स्कैन करके या बिल ऐप में शेयर करके।</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">Does it work without internet?</span><span lang="hi">क्या यह बिना इंटरनेट चलता है?</span></summary>
+        <p><span lang="en">Yes. Reminders, spending, budgets and documents all work offline. AI, family sharing and Drive backup need internet.</span><span lang="hi">हाँ। रिमाइंडर, ख़र्च, बजट और दस्तावेज़ बिना इंटरनेट चलते हैं। AI, परिवार से साझा करना और Drive बैकअप के लिए इंटरनेट चाहिए।</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">What if I change my phone?</span><span lang="hi">फ़ोन बदलूँ तो?</span></summary>
+        <p><span lang="en">Turn on backup to your own Google Drive, or save an encrypted backup file, and restore it on the new phone.</span><span lang="hi">अपने Google Drive पर बैकअप चालू करें, या एन्क्रिप्टेड बैकअप फ़ाइल सेव करें, और नए फ़ोन पर वापस लाएँ।</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">How do I delete my account?</span><span lang="hi">अपना अकाउंट कैसे हटाएँ?</span></summary>
+        <p><span lang="en">Most people never make one. If you signed in for AI or family sharing, see</span><span lang="hi">ज़्यादातर लोग अकाउंट बनाते ही नहीं। अगर आपने AI या परिवार के लिए साइन इन किया था, तो देखें</span> <a href="/delete-account"><span lang="en">deleting your account</span><span lang="hi">अकाउंट हटाना</span></a>.</p>
+      </details>
+      <details>
+        <summary><span lang="en">Who makes Nishchint?</span><span lang="hi">निश्चिंत कौन बनाता है?</span></summary>
+        <p><span lang="en">An independent developer in India. Write any time to</span><span lang="hi">भारत का एक स्वतंत्र डेवलपर। कभी भी लिखें</span> <a href="mailto:support@nishchintapp.in">support@nishchintapp.in</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
-  <a href="/privacy">Privacy policy</a>
-  <a href="/delete-account">Delete your account</a>
-  <a href="mailto:support@nishchintapp.in">support@nishchintapp.in</a>
+  <div class="wrap">
+    <span>© 2026 Nishchint</span>
+    <nav>
+      <a href="/privacy"><span lang="en">Privacy policy</span><span lang="hi">प्राइवेसी पॉलिसी</span></a>
+      <a href="/delete-account"><span lang="en">Delete your account</span><span lang="hi">अकाउंट हटाएँ</span></a>
+      <a href="mailto:support@nishchintapp.in">support@nishchintapp.in</a>
+    </nav>
+  </div>
 </footer>
+
+<script>
+  // The language is remembered on this device only (no cookies).
+  (function () {
+    var root = document.documentElement;
+    function set(lang) {
+      root.lang = lang;
+      document.querySelectorAll('.langs button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      });
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    set(saved || ((navigator.language || '').toLowerCase().indexOf('hi') === 0 ? 'hi' : 'en'));
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () { set(b.dataset.lang); });
+    });
+  })();
+</script>
 </body>
 </html>
